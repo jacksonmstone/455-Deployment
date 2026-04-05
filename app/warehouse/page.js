@@ -3,7 +3,7 @@ import { query } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export default async function WarehousePage() {
-  const rows = query(`
+  const rows = await query(`
     SELECT
       o.order_id,
       o.order_datetime,
@@ -23,7 +23,7 @@ export default async function WarehousePage() {
   `);
 
   const fallbackRows = rows.length === 0
-    ? query(`
+    ? await query(`
         SELECT
           o.order_id,
           o.order_datetime,

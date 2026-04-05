@@ -11,7 +11,7 @@ export default async function OrdersPage({ searchParams }) {
   const params = await searchParams;
   const success = params?.success === "1";
 
-  const orders = query(
+  const orders = await query(
     `SELECT o.order_id, o.order_datetime, o.order_total,
             CASE WHEN s.shipment_id IS NOT NULL THEN 'Yes' ELSE 'No' END AS shipped
      FROM orders o
@@ -51,8 +51,8 @@ export default async function OrdersPage({ searchParams }) {
                     #{o.order_id}
                   </Link>
                 </td>
-                <td className="px-4 py-2">{o.order_datetime?.slice(0, 16)}</td>
-                <td className="px-4 py-2 text-right">${o.order_total?.toFixed(2)}</td>
+                <td className="px-4 py-2">{String(o.order_datetime ?? "").slice(0, 16)}</td>
+                <td className="px-4 py-2 text-right">${Number(o.order_total ?? 0).toFixed(2)}</td>
                 <td className="px-4 py-2 text-center">{o.shipped}</td>
               </tr>
             ))}

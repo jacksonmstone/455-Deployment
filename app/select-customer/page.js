@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 
 export default async function SelectCustomerPage({ searchParams }) {
   const params = await searchParams;
-  const customers = query(
+  const customers = await query(
     "SELECT customer_id, full_name, email FROM customers WHERE is_active=1 ORDER BY full_name"
   );
 
